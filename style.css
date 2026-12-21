@@ -361,8 +361,32 @@
         }
     }
 
-/* SEMBUNYIKAN BAGIAN QR CODE */
-.qr-section {
-    display: none !important;
+/* HALAMAN PEMBUAT QR */
+.qr-generator {
+    max-width: 480px;
 }
+
+.qr-generator .qr-section {
+    display: block !important;
+}
+
+.qr-generator #qrcode {
+    background: white;
+    width: 240px;
+    min-height: 240px;
+    margin: 20px auto;
+    padding: 10px;
+    border: 3px solid #ffd0df;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.qr-generator #qrcode img,
+.qr-generator #qrcode canvas {
+    max-width: 100%;
+    height: auto;
+}
+
 
