@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Surat Untuk Fujianti ❤️</title>
+
+    <!-- Menghubungkan CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Library QR Code -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Animasi hati -->
+    <div id="hearts"></div>
+
+    <main class="container">
+
+        <div class="flower">🌷</div>
+
+        <h1>Untuk Kamu, Sayangku Cintaku Manisku ❤️</h1>
+
+        <p class="subtitle">
+            Ada pesan kecil dari seseorang
+            yang sangat menyayangimu...
+        </p>
+
+        <!-- QR CODE -->
+        <section class="qr-section">
+
+            <h2>💌 Scan QR Code Ini</h2>
+
+            <p>
+                Pindai kode di bawah ini untuk
+                membaca surat spesial dariku.
+            </p>
+
+            <div id="qrcode">
+                <span>QR Code akan muncul setelah website online.</span>
+            </div>
+
+            <input
+                type="url"
+                id="websiteURL"
+                placeholder="Masukkan link website GitHub Pages"
+            >
+
+            <button onclick="buatQR()">
+                Buat QR Code ❤️
+            </button>
+
+            <button class="download-btn" onclick="downloadQR()">
+                Download QR Code 📥
+            </button>
+
+            <p class="qr-note">
+                Bagikan QR Code ini kepada orang tersayangmu.
+            </p>
+
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Amplop -->
+        <div class="flower">💌</div>
+
+        <h2 class="envelope-title">
+            Ada Surat Untukmu
+        </h2>
+
+        <div class="envelope" id="envelope" onclick="bukaSurat()">
+            <div class="envelope-back"></div>
+            <div class="letter-icon">❤️</div>
+            <div class="envelope-front"></div>
+        </div>
+
+        <p class="hint" id="hint">
+            Klik amplop untuk membuka surat 🥺
+        </p>
+
+        <!-- Isi surat -->
+        <section class="letter" id="letter">
+
+            <h2>Maafiiin Aku, Sayangggg ❤️</h2>
+
+            <p>
+                Hai, seseorang yang paling aku sayangi...
+                <br><br>
+
+                Sebelumnya aku ingin meminta maaf
+                atas semua kesalahan yang pernah aku lakukan.
+                Aku sadar mungkin sikap dan perkataanku
+                pernah membuatmu kecewa dan terluka.
+                <br><br>
+
+                Aku tahu kata maaf tidak selalu cukup
+                untuk memperbaiki semuanya. Tapi aku ingin
+                kamu tahu bahwa aku benar-benar menyesal.
+                <br><br>
+
+                Aku tidak sempurna, aku masih banyak
+                kekurangan. Namun aku ingin terus belajar
+                menjadi seseorang yang lebih baik untukmu.
+                <br><br>
+
+                Aku tidak ingin kehilangan senyummu,
+                candamu, dan semua hal indah tentang kita.
+                <br><br>
+
+                Terima kasih sudah hadir dalam hidupku.
+                Terima kasih sudah menjadi bagian
+                dari cerita indahku.
+                <br><br>
+
+                <strong>
+                    Maafkan aku yaa, sayangggg.
+                    Aku sayanggg bangett sama kamu, hari ini, besok,
+                    dan seterusnya. ❤️
+                </strong>
+            </p>
+
+            <div class="signature">
+                Dengan penuh cinta,<br>
+                <b>Orang yang selalu menyayangimu 💗</b>
+            </div>
+
+            <button onclick="maafkanAku()">
+                Aku Maafin Kamu ❤️
+            </button>
+
+            <div id="response"></div>
+
+        </section>
+
+        <footer>
+            LOVEEEYOUUUSAYANGKUUUUUUU ❤️
+        </footer>
+
+    </main>
+
+    <script>
+
+        // GENERATE QR CODE
+        let qrCode = null;
+
+        function buatQR() {
+
+            const url = document.getElementById("websiteURL").value.trim();
+            const area = document.getElementById("qrcode");
+
+            if (!url) {
+                alert("Masukkan link website terlebih dahulu!");
+                return;
+            }
+
+            try {
+                const link = new URL(url);
+
+                if (link.protocol !== "https:" && link.protocol !== "http:") {
+                    alert("Masukkan link website yang valid!");
+                    return;
+                }
+
+                area.innerHTML = "";
+
+                qrCode = new QRCode(area, {
+                    text: link.href,
+                    width: 200,
+                    height: 200,
+                    colorDark: "#d6336c",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+
+            } catch (error) {
+                alert("Link website tidak valid!");
+            }
+        }
+
+        // DOWNLOAD QR CODE
+        function downloadQR() {
+
+            const area = document.getElementById("qrcode");
+            const canvas = area.querySelector("canvas");
+            const image = area.querySelector("img");
+
+            if (!canvas && !image) {
+                alert("Buat QR Code terlebih dahulu!");
+                return;
+            }
+
+            let link = document.createElement("a");
+
+            if (canvas) {
+                link.href = canvas.toDataURL("image/png");
+            } else {
+                link.href = image.src;
+            }
+
+            link.download = "QR-Surat-Untuk-Sayang.png";
+            link.click();
+        }
+
+        // BUKA SURAT
+        let sudahDibuka = false;
+
+        function bukaSurat() {
+
+            if (sudahDibuka) return;
+
+            sudahDibuka = true;
+
+            document.getElementById("envelope")
+                .classList.add("open");
+
+            document.getElementById("hint")
+                .style.display = "none";
+
+            setTimeout(() => {
+                document.getElementById("letter")
+                    .classList.add("show");
+            }, 500);
+        }
+
+        // TOMBOL MEMAAFKAN
+        function maafkanAku() {
+
+            document.getElementById("response").innerHTML = `
+                <div class="success">
+                    <div class="big-heart">💗</div>
+                    <h3>Terima Kasih Sayang!</h3>
+                    <p>
+                        Aku janji akan berusaha
+                        menjadi lebih baik untuk kita.
+                        Jangan pergi ya, sayang. 🥰
+                    </p>
+                </div>
+            `;
+
+            buatBanyakHati();
+        }
+
+        // ANIMASI HATI
+        function buatHati() {
+
+            const hati = document.createElement("span");
+
+            hati.className = "falling-heart";
+
+            const emoji = ["❤️", "💕", "💗", "💖", "💘"];
+
+            hati.innerHTML = emoji[
+                Math.floor(Math.random() * emoji.length)
+            ];
+
+            hati.style.left = Math.random() * 100 + "vw";
+
+            hati.style.animationDuration =
+                (4 + Math.random() * 5) + "s";
+
+            document.body.appendChild(hati);
+
+            setTimeout(() => {
+                hati.remove();
+            }, 9000);
+        }
+
+        setInterval(buatHati, 500);
+
+        function buatBanyakHati() {
+
+            for (let i = 0; i < 30; i++) {
+                setTimeout(buatHati, i * 100);
+            }
+        }
+
+        // Otomatis mengisi link jika website sudah online
+        window.addEventListener("load", () => {
+
+            const urlInput = document.getElementById("websiteURL");
+
+            if (
+                location.protocol.startsWith("http") &&
+                location.hostname !== "localhost" &&
+                location.hostname !== "127.0.0.1"
+            ) {
+                urlInput.value = location.origin + location.pathname;
+                buatQR();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
