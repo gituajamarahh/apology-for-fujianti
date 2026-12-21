@@ -1,0 +1,368 @@
+
+    /* RESET */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    /* BACKGROUND */
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(
+            135deg,
+            #ffe0e9,
+            #fff0f5,
+            #ffd6e2
+        );
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 25px 15px;
+        overflow-x: hidden;
+    }
+
+    /* CONTAINER */
+    .container {
+        width: 100%;
+        max-width: 480px;
+        background: rgba(255, 255, 255, 0.94);
+        padding: 35px 25px;
+        border-radius: 30px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(220, 80, 130, 0.15);
+        position: relative;
+        z-index: 2;
+        margin: auto;
+    }
+
+    /* JUDUL */
+    .flower {
+        font-size: 50px;
+        margin-bottom: 10px;
+        animation: goyang 2s infinite;
+    }
+
+    h1 {
+        color: #e94f83;
+        font-size: 27px;
+        margin-bottom: 12px;
+    }
+
+    .subtitle {
+        color: #997080;
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 25px;
+    }
+
+    /* QR SECTION */
+    .qr-section {
+        background: #fff5f8;
+        border: 1px solid #ffd2df;
+        border-radius: 22px;
+        padding: 22px 15px;
+    }
+
+    .qr-section h2 {
+        color: #e94f83;
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .qr-section p {
+        color: #997080;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 15px;
+    }
+
+    /* KOTAK QR */
+    #qrcode {
+        background: white;
+        width: 220px;
+        min-height: 220px;
+        margin: 20px auto;
+        padding: 10px;
+        border: 3px solid #ffd0df;
+        border-radius: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        color: #d65d85;
+        font-size: 12px;
+    }
+
+    #qrcode img,
+    #qrcode canvas {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* INPUT LINK */
+    input {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #f5b5ca;
+        border-radius: 12px;
+        outline: none;
+        color: #a34c6d;
+        font-size: 13px;
+        margin: 10px 0;
+    }
+
+    input:focus {
+        border-color: #e94f83;
+        box-shadow: 0 0 5px #ffb6c1;
+    }
+
+    /* TOMBOL */
+    button {
+        display: block;
+        width: 100%;
+        border: none;
+        border-radius: 30px;
+        padding: 14px;
+        margin-top: 12px;
+        background: linear-gradient(
+            135deg,
+            #ff8eae,
+            #e94f83
+        );
+        color: white;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.03);
+        box-shadow: 0 5px 15px #e94f8355;
+    }
+
+    .download-btn {
+        background: #d96b91;
+    }
+
+    .qr-note {
+        margin-top: 15px !important;
+        font-style: italic;
+    }
+
+    /* PEMBATAS */
+    .divider {
+        height: 1px;
+        background: #ffd2df;
+        margin: 30px 0;
+    }
+
+    /* AMPLOP */
+    .envelope-title {
+        color: #e94f83;
+        font-size: 21px;
+        margin-bottom: 20px;
+    }
+
+    .envelope {
+        width: 170px;
+        height: 115px;
+        background: #ff8eae;
+        margin: 20px auto;
+        position: relative;
+        cursor: pointer;
+        border-radius: 8px;
+        transition: 0.5s;
+    }
+
+    .envelope-back {
+        position: absolute;
+        inset: 0;
+        background: #ff6f9c;
+        border-radius: 8px;
+    }
+
+    .envelope-front {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 75%;
+        background: #ffb3c8;
+        clip-path: polygon(
+            0 0,
+            50% 65%,
+            100% 0,
+            100% 100%,
+            0 100%
+        );
+    }
+
+    .letter-icon {
+        position: absolute;
+        top: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 55px;
+        z-index: 1;
+    }
+
+    .envelope.open {
+        transform: scale(0.9);
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .hint {
+        color: #d65d85;
+        font-size: 13px;
+        margin-top: 15px;
+    }
+
+    /* ISI SURAT */
+    .letter {
+        display: none;
+        text-align: left;
+        background: #fff8fa;
+        border: 1px solid #ffd2df;
+        border-radius: 20px;
+        padding: 25px 20px;
+        margin-top: 20px;
+    }
+
+    .letter.show {
+        display: block;
+        animation: muncul 1s ease;
+    }
+
+    .letter h2 {
+        text-align: center;
+        color: #e94f83;
+        margin-bottom: 20px;
+        font-size: 22px;
+    }
+
+    .letter p {
+        color: #795363;
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .letter strong {
+        color: #df4778;
+    }
+
+    /* TANDA TANGAN */
+    .signature {
+        margin-top: 25px;
+        text-align: right;
+        color: #9a7080;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .signature b {
+        color: #e94f83;
+    }
+
+    /* RESPONS */
+    .success {
+        text-align: center;
+        margin-top: 25px;
+        animation: muncul 1s ease;
+    }
+
+    .success h3 {
+        color: #e94f83;
+        margin-bottom: 10px;
+    }
+
+    .success p {
+        text-align: center;
+    }
+
+    .big-heart {
+        font-size: 55px;
+        animation: detak 0.8s infinite;
+    }
+
+    /* ANIMASI */
+    @keyframes detak {
+        50% {
+            transform: scale(1.2);
+        }
+    }
+
+    @keyframes goyang {
+        0%, 100% {
+            transform: rotate(-5deg);
+        }
+
+        50% {
+            transform: rotate(5deg);
+        }
+    }
+
+    @keyframes muncul {
+        from {
+            opacity: 0;
+            transform: translateY(25px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* HATI JATUH */
+    .falling-heart {
+        position: fixed;
+        top: -30px;
+        font-size: 20px;
+        pointer-events: none;
+        z-index: 1;
+        animation: jatuh linear forwards;
+    }
+
+    @keyframes jatuh {
+        to {
+            transform: translateY(110vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    /* FOOTER */
+    footer {
+        margin-top: 25px;
+        color: #c27c95;
+        font-size: 12px;
+    }
+
+    /* RESPONSIVE HP */
+    @media (max-width: 480px) {
+
+        .container {
+            padding: 25px 17px;
+        }
+
+        h1 {
+            font-size: 23px;
+        }
+
+        .letter {
+            padding: 20px 15px;
+        }
+
+        #qrcode {
+            width: 220px;
+            min-height: 220px;
+        }
+    }
+
+/* SEMBUNYIKAN BAGIAN QR CODE */
+.qr-section {
+    display: none !important;
+}
+
